@@ -448,6 +448,7 @@ const REAL=[
  {id:116,n:'Robe longue plissée cape fleurie',c:'femme',cols:[{n:'Beige pêche',h:'#e8c4a6',img:'plissee-peche'}]},
  {id:117,n:'Robe chemise ceinturée',c:'femme',cols:[{n:'Beige',h:'#c9a77c',img:'chemise-beige'}]},
  {id:118,n:'Ensemble veste & pantalon',c:'femme',cols:[{n:'Bordeaux, noir ou blanc',h:'#6b1730',img:'ensemble-veste'}]},
+ {id:406,n:'Djomaye 3 pièces',c:'homme',p:1000000,cols:[{n:'Chocolat, broderie or',h:'#4a3a32',img:'djomaye-01'},{n:'Gris anthracite, col officier',h:'#4b4d52',img:'djomaye-02'},{n:'Gris clair, broderie or',h:'#9a9da2',img:'djomaye-03'},{n:'Beige, broderie marron',h:'#e9dcc0',img:'djomaye-04'},{n:'Taupe, broderie or',h:'#6b5f55',img:'djomaye-05'},{n:'Chocolat, col brodé or',h:'#4d4039',img:'djomaye-06'},{n:'Brun foncé, broderie cuivre',h:'#2b211d',img:'djomaye-07'},{n:'Gris, broderie blanche',h:'#6c717a',img:'djomaye-08'},{n:'Bleu marine, broderie bleu ciel',h:'#1f2a55',img:'djomaye-09'},{n:'Bleu jean, médaillon blanc',h:'#4d6a8a',img:'djomaye-10'},{n:'Bleu jean, losange crème',h:'#4f6c8c',img:'djomaye-11'},{n:'Marron, losange crème',h:'#7a4520',img:'djomaye-12'},{n:'Caramel, broderie crème',h:'#8a5626',img:'djomaye-13'},{n:'Crème, broderie or',h:'#f1e6cc',img:'djomaye-14'},{n:'Bleu canard, broderie blanche',h:'#0f5570',img:'djomaye-15'},{n:'Chocolat, broderie beige',h:'#4e3a30',img:'djomaye-16'}]},
  {id:401,n:'Ensemble homme brodé plastron',c:'homme',p:250000,cols:[{n:'Blanc broderie noire',h:'#ffffff',img:'h-brode-blanc-noir'},{n:'Blanc broderie dorée',h:'#e6c46a',img:'h-brode-blanc-or'},{n:'Blanc motifs bogolan',h:'#f4f4f4',img:'h-brode-blanc-jardin'},{n:'Noir plastron blanc',h:'#111',img:'h-brode-noir'}]},
  {id:402,n:'Ensemble homme rayé',c:'homme',p:250000,cols:[{n:'Noir fines rayures',h:'#1c1c1c',img:'h-raye-noir'},{n:'Vert fines rayures',h:'#1f4d36',img:'h-raye-vert'},{n:'Vert & noir',h:'#3f8f5a',img:'h-raye-vert-noir'},{n:'Bordeaux & bleu',h:'#6b1d33',img:'h-raye-bordeaux'}]},
  {id:403,n:'Ensemble homme blanc élégant',c:'homme',p:250000,cols:[{n:'Plissé bouton doré',h:'#ffffff',img:'h-blanc-plisse'},{n:'Lignes grises',h:'#d4d4d8',img:'h-blanc-lignes'}]},
@@ -468,6 +469,7 @@ const REAL=[
 const SIZES=['L','XL','XXL','3XL','4XL'];
 REAL.forEach(x=>{
   if(x.id===112||(x.id>=401&&x.id<=405))x.p=250000;
+  if(x.id===406)x.p=1000000;
   if([201,202,203,205,206,207].includes(x.id))x.p=50000;
   if(x.id===204)x.p=30000;
   if(x.id===209||x.id===210)x.p=150000;
@@ -486,7 +488,7 @@ REAL.push(
  {id:307,n:'Sacs kraft personnalisés',c:'impress',real:1,r:4.9,v:0,fit:1,cols:[{n:'Avec votre logo',h:'#c8a27a',img:'impress-sacs-kraft'}]}
 );
 const fmt=n=>n.toLocaleString('fr-FR').replace(/ | /g,' ')+' GNF';
-P.unshift(...REAL); const BEST=[115,401,101,402,118,112,201,303,116,202,102,114,302,113]; P.forEach(x=>x.best=BEST.includes(x.id)?1:0); P.sort((a,b)=>(BEST.indexOf(a.id)+1||99)-(BEST.indexOf(b.id)+1||99)); P.forEach(x=>{if(x.c==='femme'&&!x.real)x.best=0});
+P.unshift(...REAL); const BEST=[406,115,401,101,402,118,112,201,303,116,202,102,114,302,113]; P.forEach(x=>x.best=BEST.includes(x.id)?1:0); P.sort((a,b)=>(BEST.indexOf(a.id)+1||99)-(BEST.indexOf(b.id)+1||99)); P.forEach(x=>{if(x.c==='femme'&&!x.real)x.best=0});
 const byId=id=>P.find(x=>x.id===id);
 const sel={};
 const pic=(x,ci=0)=>x.cols?`<img${x.fit?' class="contain"':''} src="${IMG(x.cols[ci].img)}" alt="${x.n}, ${x.cols[ci].n}" loading="lazy">`:svg(x.i);
@@ -501,6 +503,7 @@ const SLIDES=[
  {e:'Nouvelle collection',h:'Brillez à chaque<br><em>cérémonie</em>',p:'Robes longues en promo : 450 000 GNF au lieu de 500 000. Tailles L à 4XL.',img:'soiree-vert-2',go:'soiree'},
  {e:'Élégance au quotidien',h:'Votre style,<br><em>livré chez vous</em>',p:'Robes, ensembles et tenues pour toutes les occasions. Livraison à Conakry et dans toute la Guinée.',img:'portefeuille-rose',go:'femme'},
  {e:'Ensembles en lin',h:'Frais, chic<br><em>et confortables</em>',p:'Chemise + short ou chemise + pantalon, en rouge, blanc ou marron.',img:'ensemble-pantalon',go:'ensembles'},
+ {e:'Nouveauté homme',h:'Djomaye<br><em>3 pièces</em>',p:'16 modèles brodés, coupe élégante. 1 000 000 GNF l\'ensemble.',img:'djomaye-05',go:'homme'},
  {e:'Collection homme',h:'L\'élégance<br><em>au masculin</em>',p:'Ensembles brodés, rayés et tuniques de cérémonie à 250 000 GNF.',img:'h-raye-vert',go:'homme'},
  {e:'Beauté & soins',h:'Votre routine beauté<br><em>au quotidien</em>',p:'Savons Asantee, Jam, La Belle, Luffa, Alata Garden et laits corporels de Thaïlande.',img:'affiche-beaute',go:'beaute'},
  {e:'Tout en blanc',h:'La robe blanche<br><em>broderie anglaise</em>',p:'4 modèles élégants, du L au 4XL. 450 000 GNF au lieu de 500 000.',img:'blanche-broderie',go:'blanche'},
