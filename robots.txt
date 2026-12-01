@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fabaraboutiqueonline.com/sitemap.xml
